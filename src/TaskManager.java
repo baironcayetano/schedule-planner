@@ -20,6 +20,7 @@ public class TaskManager {
         Task task = new Task(nextId(), title, dueDate, Task.Status.PENDING);
         tasks.put(task.getId(), task);
         repository.save(tasks.values());
+        notifier.send("Task created successfully", task.getTitle());
         return task;
     }
 
@@ -33,7 +34,7 @@ public class TaskManager {
         if (newStatus != null) task.setStatus(newStatus);
 
         if (repository.save(tasks.values())) {
-            notifier.send("Tarea actualizada", task.getTitle());
+            notifier.send("Task updated successfully", task.getTitle());
         }
         return true;
     }
@@ -43,7 +44,7 @@ public class TaskManager {
         if (removed == null) return false;
 
         if (repository.save(tasks.values())) {
-            notifier.send("Tarea eliminada", removed.getTitle());
+            notifier.send("Task deleted successfully", removed.getTitle());
         }
         return true;
     }
