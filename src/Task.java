@@ -21,7 +21,15 @@ public class Task {
     public int getId() { return id; }
     public String getTitle() { return title; }
     public LocalDate getDueDate() { return dueDate; }
-    public Status getStatus() { return status; }
+    public Status getStatus() {
+        //evaluate dueDate
+        //if the task has a due date < current time means
+        //that the user has not completed the task which mains FAILED
+        if(dueDate.isBefore(LocalDate.now())){
+            return Status.FAILED;
+        }
+        return status;
+    }
 
     public void setTitle(String title) { this.title = title; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
@@ -86,6 +94,6 @@ public class Task {
 
     @Override
     public String toString() {
-        return String.format("[%d] %-30s | vence: %s | %s", id, title, dueDate, status);
+        return String.format("[%d] %-30s | Due Date: %s | %s", id, title, dueDate, getStatus());
     }
 }
