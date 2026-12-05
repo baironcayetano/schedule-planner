@@ -16,7 +16,7 @@ public class ReportGenerator {
             counts.put(s, 0);
         }
         for (Task t : tasks) {
-            counts.merge(t.getStatus(), 1, Integer::sum);
+            counts.put(t.getStatus(), counts.get(t.getStatus())+1);
         }
 
         int total = tasks.size();
