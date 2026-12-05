@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /** Read and write tasks in a CSV file in the data folder */
-public class TaskRepository {
+public class TaskRepository implements Csv {
 
     public static final String DEFAULT_PATH = "data/tasks.csv";
     private static final String HEADER = "id,title,dueDate,status";
@@ -38,18 +38,19 @@ public class TaskRepository {
             }
 
             List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-            for (int i = 1; i < lines.size(); i++) { // i = 1 to avoid the file headers
+            // i = 1 to avoid the file headers
+            for (int i = 1; i < lines.size(); i++) {
                 String line = lines.get(i);
                 if (line.isBlank()) continue;
                 try {
                     Task task = Task.fromCsv(line);
                     tasks.put(task.getId(), task);
                 } catch (IllegalArgumentException e) {
-                    System.out.println("Ignored invalid line in CSV: " + line);
+                    Console.print("Ignored invalid line in CSV: " + line);
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error reading the CSV file: " + e.getMessage());
+            Console.print("Error reading the CSV file: " + e.getMessage());
         }
         return tasks;
     }
@@ -65,7 +66,7 @@ public class TaskRepository {
             Files.write(file, lines, StandardCharsets.UTF_8);
             return true;
         } catch (IOException e) {
-            System.out.println("Error saving the CSV file: " + e.getMessage());
+            Console.print("Error saving the CSV file: " + e.getMessage());
             return false;
         }
     }
