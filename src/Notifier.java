@@ -1,14 +1,18 @@
 import java.io.IOException;
 
-public class Notifier{
-    //use notify-send to send notifications on linux
+/** Notifier help us work with native notifications */
+abstract class Notifier{
+    //OS name
+    protected static final String OS_NAME = System.getProperty("os.name","").toLowerCase();
+
+    private static final boolean validOS = OS_NAME.contains("linux"); //linux default
+
+    //use notify-send to send notification on linux
     private static final String COMMAND = "notify-send";
-    //true when its linux
-    private final boolean isLinux = System.getProperty("os.name","").toLowerCase().contains("linux");
+
+    //send notifications with message
     public void send(String title, String message){
-        if(!isLinux){
-            return;
-        }
+        if(!validOS){ return; }
 
         try{
             new ProcessBuilder(COMMAND, title, message)
