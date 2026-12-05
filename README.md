@@ -6,9 +6,7 @@ This software allowed me to practice how to call system's libraries on linux sin
 
 My purpose with this software is to help people to add, update and remove tasks, and generates a report of completed and failed tasks, allowing them to track their habits and improve themselves while I also learn how to create programs for linux. 
 
-{Provide a link to your YouTube demonstration. It should be a 4-5 minute demo of the software running and a walkthrough of the code. Focus should be on sharing what you learned about the language syntax.}
-
-[Software Demo Video](http://youtube.link.goes.here)
+[Software Demo Video](https://www.loom.com/share/7cf7eb6c06074b53837ea25bcb013421)
 
 # Development Environment
 
