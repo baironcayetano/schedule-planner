@@ -24,11 +24,11 @@ public class ReportGenerator {
         int failed = counts.get(Task.Status.FAILED);
         int finished = completed + failed;
 
-        System.out.println("\n===== REPORT =====");
-        System.out.println("Total tasks     : " + total);
-        System.out.println("Completed       : " + completed);
-        System.out.println("Failed          : " + failed);
-        System.out.println("Pending         : " + counts.get(Task.Status.PENDING));
+        Console.print("\n===== REPORT =====");
+        Console.print("Total tasks     : " + total);
+        Console.print("Completed       : " + completed);
+        Console.print("Failed          : " + failed);
+        Console.print("Pending         : " + counts.get(Task.Status.PENDING));
 
         if (finished > 0) {
             System.out.printf("Completion rate : %.1f%% (of closed tasks)%n",
@@ -36,13 +36,13 @@ public class ReportGenerator {
         }
 
         if (failed > 0) {
-            System.out.println("\nFailed tasks (where you can improve):");
+            Console.print("\nFailed tasks (where you can improve):");
             for (Task t : tasks) {
                 if (t.getStatus() == Task.Status.FAILED) {
-                    System.out.println("  - " + t);
+                    Console.print("  - " + t);
                 }
             }
         }
-        System.out.println("==================");
+        Console.print("==================");
     }
 }

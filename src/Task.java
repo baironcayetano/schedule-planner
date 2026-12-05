@@ -25,7 +25,8 @@ public class Task {
         //evaluate dueDate
         //if the task has a due date < current time means
         //that the user has not completed the task which mains FAILED
-        if(dueDate.isBefore(LocalDate.now())){
+        if(dueDate.isBefore(LocalDate.now()) && !status.equals(Status.FAILED)){
+            setStatus(Status.FAILED);
             return Status.FAILED;
         }
         return status;
@@ -34,8 +35,6 @@ public class Task {
     public void setTitle(String title) { this.title = title; }
     public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
     public void setStatus(Status status) { this.status = status; }
-
-    // ---------- CSV ----------
 
     /** Convert a task into a CSV line. The title goes inside "" to support ','*/
     public String toCsv() {

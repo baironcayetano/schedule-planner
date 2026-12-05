@@ -57,6 +57,11 @@ public class TaskManager {
     public List<Task> listAll() {
         List<Task> list = new ArrayList<>(tasks.values());
         list.sort((a, b) -> a.getDueDate().compareTo(b.getDueDate()));
+
+        //This helps to save the values of the task and keep
+        //consistency between their status and the due date.
+        repository.save(tasks.values());
+
         return list;
     }
 
