@@ -23,7 +23,6 @@ My purpose with this software is to help people to add, update and remove tasks,
 I used `libnotify-bin` to send notifications on linux.
 
 # Useful Websites
-{Make a list of websites that you found helpful in this project}
 
 - [w3schools](https://www.w3schools.com/java/)
 - [dev.java](https://dev.java/learn/)
